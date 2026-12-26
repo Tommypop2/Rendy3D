@@ -53,6 +53,8 @@ where
 		let denom = abc as f32;
 		let test_range = 0..=abc;
 		// Iterate over all pixels that could possibly contain the triangle
+		// TODO: when we leave the triangle, we can break out of the x loop
+		// and not consider the rest of the pixels in the row
 		for y in bounding_area.min_y..=bounding_area.max_y {
 			for x in bounding_area.min_x..=bounding_area.max_x {
 				let Vector2 { x: l0, y: l1 } = mat * (Vector2::new(x as i32, y as i32) - v0);
