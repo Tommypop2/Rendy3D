@@ -1,10 +1,10 @@
-use std::array::IntoIter;
+use core::array::IntoIter;
 
 use rendy3d_maths::geometry::triangle::Triangle;
 
 use crate::graphics::geometry_3d::{point::Point, triangle::Triangle3D};
 pub struct Cube {
-	triangles: [Triangle3D; 12],
+	pub triangles: [Triangle3D; 12],
 }
 impl Cube {
 	pub const fn new(side_length: f64) -> Self {

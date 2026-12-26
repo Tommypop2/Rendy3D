@@ -186,7 +186,7 @@ impl Pipeline for Test {
 			vertex.position.apply(state.1),
 			(
 				PerspectiveCorrectInterpolate::new(vertex.texture, z),
-				intensity / 1.5,
+				intensity / 3.0,
 			),
 		)
 		// let res = index % 3;
@@ -249,14 +249,14 @@ impl World {
 		let tu64 = x.as_secs();
 		let tf64 = x.as_secs_f64();
 		let fract = tf64.fract();
-		let rotation = Matrix4::rotation_z(x.as_secs_f64())
+		let rotation = Matrix4::rotation_z(x.as_secs_f64() / 3.0)
 			* Matrix4::rotation_y(x.as_secs_f64())
 			* Matrix4::rotation_x(x.as_secs_f64());
 		let m = f64::sin(fract * PI);
-		let base_transform = Matrix4::translation(if (tu64 - 1).is_multiple_of(3) {
-			if fract < 0.01 {
-				println!("X")
-			}
+		let translation = Matrix4::translation(if (tu64 - 1).is_multiple_of(3) {
+			// if fract < 0.01 {
+			// 	println!("X")
+			// }
 			// x
 			Vector3::new(m, 0.0, 0.0)
 		} else if (tu64 - 2).is_multiple_of(3) {
@@ -265,8 +265,9 @@ impl World {
 		} else {
 			// z
 			Vector3::new(0.0, 0.0, m)
-		}) * Matrix4::scale(3.0)
-			* rotation;
+		});
+		let translation = Matrix4::translation(Vector3::new(0.0, -0.5, 0.0));
+		let base_transform = translation * Matrix4::scale(5.0) * rotation;
 		for object in &self.objects {
 			for camera in &mut self.cameras {
 				let transform = camera.view()
