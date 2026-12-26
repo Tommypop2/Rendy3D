@@ -21,6 +21,10 @@ It is being built for learning purposes so performance and features are likely n
 
 [https://github.com/user-attachments/assets/](https://github.com/user-attachments/assets/34fde001-1c68-40ae-ac60-7873f9fbe5a0)
 
+### Rendering on an Embedded System (RP2040) with a custom VGA Driver
+
+[https://github.com/user-attachments/assets/](https://github.com/user-attachments/assets/0deef180-6801-478d-8345-0f5706f26dcd)
+
 ## API Docs
 
 More detailed docs are available by generating the docs with `cargo doc --open` in the desired library. The docs here are just to give an idea of the API shape and capabilities.
