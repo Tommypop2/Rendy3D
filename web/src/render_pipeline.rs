@@ -29,7 +29,7 @@ impl Pipeline for WebDemo {
 			* Matrix4::scale(0.4);
 		let vertex = vertex.apply(mat);
 		(
-			vertex.apply(Matrix4::new_perspective(1.0, 1.0, 20.0, 0.1)),
+			vertex.apply(Matrix4::<f64>::new_perspective(1.0, 1.0, 20.0, 0.1)),
 			PerspectiveCorrectInterpolate::new(360.0 * (1.0 - ((vertex.z + 2.8) / 3.0)), vertex.z),
 		)
 	}

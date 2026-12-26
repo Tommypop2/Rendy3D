@@ -42,7 +42,7 @@ fn draw_triangle(c: Colour, target: &mut Screen<Colour>, transform: Matrix4<f64>
 		Cube::new(2.0),
 		&mut Bench { c },
 		target,
-		Matrix4::new_perspective(1.0, 1.0, 20.0, 0.1) * transform,
+		Matrix4::<f64>::new_perspective(1.0, 1.0, 20.0, 0.1) * transform,
 	);
 	2
 }

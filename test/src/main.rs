@@ -55,7 +55,7 @@ fn main() -> Result<(), Error> {
 		let surface_texture = SurfaceTexture::new(window_size.width, window_size.height, &window);
 		Pixels::new(WIDTH, HEIGHT, surface_texture)?
 	};
-	let pers_mat = Matrix4::new_perspective(PI / 4.0, PI / 4.0, 20.0, 0.01);
+	let pers_mat = Matrix4::<f64>::new_perspective(PI / 4.0, PI / 4.0, 20.0, 0.01);
 	// let pers_mat = Matrix4::identity();
 	// let p = Point::new(0.0, 0.0, 20.1);
 	// let res = p.apply(pers_mat.clone());
