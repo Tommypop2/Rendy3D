@@ -71,6 +71,10 @@ where
 						+ shape.vertex2.z * l0_f32
 						+ shape.vertex3.z * l1_f32;
 					let p = AbsoluteScreenCoordinate::new(x, y, z);
+					// Depth test
+					if target.point_below_z_buffer(p) {
+						continue;
+					}
 					let out = P::VsOut::interpolate3(
 						&item.vertex1.1,
 						&item.vertex2.1,
@@ -80,8 +84,9 @@ where
 						l1_f32,
 					);
 					let colour = pipeline.fragment(p, out);
-					target.set_draw_colour(colour);
-					p.draw(target, pipeline);
+					// Record point in depth buffer and draw
+					target.set_z_in_z_buffer(p);
+					target.draw_point(p, colour);
 				}
 			}
 		}
