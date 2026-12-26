@@ -4,6 +4,7 @@ use core::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Sub, SubAssign};
 pub trait Num:
 	Sized
 	+ PartialEq
+	+ PartialOrd
 	+ Mul<Output = Self>
 	+ MulAssign
 	+ Div<Output = Self>
