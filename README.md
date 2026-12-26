@@ -15,17 +15,11 @@ It is being built for learning purposes so performance and features are likely n
 
 ### Rendering an actual 3D model with Textures and Lighting
 
-<video width="640" height="360" controls>
-  <source src="https://github.com/Tommypop2/Rendy3D/blob/master/assets/rendy3d-plant-pot.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+[https://github.com/user-attachments/assets/](https://github.com/user-attachments/assets/3e8a0b58-f9b4-49cf-9672-d147db0b072e)
 
 ### Rendering a rotating Cube with a shader that colours based on depth
 
-<video width="640" height="360" controls>
-  <source src="https://github.com/Tommypop2/Rendy3D/blob/master/assets/rendy3d-cube-render.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+[https://github.com/user-attachments/assets/](https://github.com/user-attachments/assets/34fde001-1c68-40ae-ac60-7873f9fbe5a0)
 
 ## API Docs
 
