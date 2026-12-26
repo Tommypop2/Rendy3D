@@ -6,7 +6,7 @@ edition = "2024"
 [dependencies]
 obj-rs = { version = "0.7.4", features = [], optional = true }
 rendy3d = { path = "../renderer" }
-stl_io = { version = "0.8.5", optional = true }
+stl_io = { version = "0.11.1", optional = true }
 
 [features]
 default = ["stl", "obj"]
