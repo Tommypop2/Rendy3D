@@ -11,6 +11,79 @@ It is being built for learning purposes so performance and features are likely n
 - Flexible mesh formats (can render anything that implements an `Iterator` that returns triangles)
 - Triangle clipping
 
+## Showcase
+
+### Rendering an actual 3D model with Textures and Lighting
+
+<video width="640" height="360" controls>
+  <source src="./assets/rendy3d-plant-pot.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+### Rendering a rotating Cube with a shader that colours based on depth
+
+<video width="640" height="360" controls>
+  <source src="./assets/rendy3d-cube-render.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+## API Docs
+
+More detailed docs are available by generating the docs with `cargo doc --open` in the desired library. The docs here are just to give an idea of the API shape and capabilities.
+
+### Defining a Pipeline
+
+This is where the majority of the user-space code is written. The pipeline defines a few things:
+
+- Vertex and Fragment shaders
+- Input and Output types for these shaders (e.g fragment type, vertex type)
+- Clipping Strategy - the algorithm used for clipping triangles outside the viewport
+- Backface culling strategy
+
+Here's the implementation for the shader at [the web demo](https://tommypop2.github.io/Rendy3D/) with comments explaining each part:
+
+```rust
+pub struct WebDemo; // If you need to store any data while rendering (e.g last fragment value to compute derivatives for mipmapping etc..), they can be placed in this struct and accessed from the shaders
+impl Pipeline for WebDemo {
+  type VsOut = PerspectiveCorrectInterpolate<f64>; // Vertex shader output type. Wrapping in `PerspectiveCorrectInterpolate` interpolates the result by combining the values at each vertex
+  type VsIn = (f64, f64); // State input for the vertex shader. Provided when the render function is called
+  type Vertex = Point;
+  type Fragment = Colour; // Type of the buffer that we're rendering into. This allows for rendering in embedded contexts where there is only 1-bit or 4-bit colour for example
+  type ClippingStrategy = SutherlandHodgman; // Sets the strategy for clipping triangles outside the viewport. Sutherland Hodgman is a popular (and relatively simple) algorithm
+
+  // Vertex shader - applied to every vertex
+  // Returns the transformed vertex, as well as any data needed by the fragment shader
+  fn vertex(&self, _index: usize, vertex: Point, state: Self::VsIn) -> (Point, Self::VsOut) {
+    // Apply transformation & projection matrices
+    // The transformation matrix scales the object to fit nicely in the viewport (resizes and compensates for the aspect ratio) and rotates it
+    // The projection matrix translates the vertices from 3D-space to the 2D plane of the display
+    let (x, aspect_ratio) = state;
+    let mat = Matrix4::scale_x(aspect_ratio)
+      * Matrix4::translation(Vector3::new(0.0, 0.0, -2.0))
+      * Matrix4::rotation_z(x)
+      * Matrix4::rotation_y(x)
+      * Matrix4::rotation_x(x)
+      * Matrix4::scale(0.4);
+    let vertex = vertex.apply(mat);
+    (
+      vertex.apply(Matrix4::new_perspective(1.0, 1.0, 20.0, 0.1)),
+      PerspectiveCorrectInterpolate::new(360.0 * (1.0 - ((vertex.z + 2.8) / 3.0)), vertex.z),
+    )
+  }
+  // Fragment shader - applied to every pixel within the triangle
+  // Takes the output of the vertex shader as its input, which is optionally interpolated
+  fn fragment(&self, _pos: AbsoluteScreenCoordinate, data: Self::VsOut) -> Self::Fragment {
+    let hue = data.get();
+    let (r, g, b) = hsv_to_rgb(hue.clamp(0.0, 360.0), 1.0, 1.0);
+    Colour::new(r, g, b, 255)
+  }
+  // Function to set the backface culling strategy (not rendering triangles that aren't visible)
+  fn backface_culling() -> rendy3d::graphics::pipeline::back_face_culling::BackFaceCulling {
+    rendy3d::graphics::pipeline::back_face_culling::BackFaceCulling::None // No backface culling -> all triangles rendered (even ones we can't see)
+  }
+}
+```
+
 ## TODO
 
 - [x] Move application of the projection matrices into the shader
