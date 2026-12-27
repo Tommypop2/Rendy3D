@@ -22,19 +22,16 @@ impl<T> Vector3<T> {
 		Vector3::new(function(self.x), function(self.y), function(self.z))
 	}
 }
-
 impl<T, U> From<[T; 3]> for Vector3<U>
 where
-	T: Clone + Into<U>,
+	T: Into<U>,
 {
 	fn from(value: [T; 3]) -> Self {
-		Self::new(
-			value[0].clone().into(),
-			value[1].clone().into(),
-			value[2].clone().into(),
-		)
+		let [x, y, z] = value;
+		Self::new(x.into(), y.into(), z.into())
 	}
 }
+
 impl<T: Signed> Vector3<T> {
 	pub fn cross(a: &Self, b: &Self) -> Self {
 		Self {

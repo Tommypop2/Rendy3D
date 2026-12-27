@@ -18,6 +18,10 @@ impl<T> Vector4<T> {
 	pub fn as_tuple(self) -> (T, T, T, T) {
 		(self.x, self.y, self.z, self.w)
 	}
+	pub fn map_components<U>(self, map_fn: fn(value: T) -> U) -> Vector4<U> {
+		let Vector4 { x, y, z, w } = self;
+		Vector4::new(map_fn(x), map_fn(y), map_fn(z), map_fn(w))
+	}
 }
 impl<T: Signed> Vector4<T> {
 	pub fn dot(a: Vector4<T>, b: Vector4<T>) -> T {
@@ -33,6 +37,12 @@ where
 {
 	fn from(value: Vector3<T>) -> Self {
 		Self::new(value.x, value.y, value.z, Default::default())
+	}
+}
+impl<T> From<[T; 4]> for Vector4<T> {
+	fn from(value: [T; 4]) -> Self {
+		let [x, y, z, w] = value;
+		Self::new(x, y, z, w)
 	}
 }
 impl<T> MulAssign<T> for Vector4<T>
