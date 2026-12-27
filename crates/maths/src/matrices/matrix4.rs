@@ -160,14 +160,14 @@ where
 	pub fn scale(scale: T) -> Self {
 		Self::identity().with_scale(scale)
 	}
+	pub fn rotation_z(angle: T) -> Self {
+		Matrix3::rotate_z(angle).into()
+	}
 	pub fn rotation_x(angle: T) -> Self {
 		Matrix3::rotate_x(angle).into()
 	}
 	pub fn rotation_y(angle: T) -> Self {
 		Matrix3::rotate_y(angle).into()
-	}
-	pub fn rotation_z(angle: T) -> Self {
-		Matrix3::rotate_z(angle).into()
 	}
 	/// Returns a 3x3 matrix representing the rotation component of this matrix
 	pub fn extract_rotation(&self) -> Matrix3<T> {

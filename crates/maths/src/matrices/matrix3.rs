@@ -40,7 +40,7 @@ where
 		)
 	}
 	/// Rotate about X
-	pub fn with_rotation_x(mut self, angle: T) -> Self {
+	pub fn with_rotation_z(mut self, angle: T) -> Self {
 		let sin = angle.sin();
 		let cos = angle.cos();
 		self.x.x = cos;
@@ -49,11 +49,11 @@ where
 		self.y.y = cos;
 		self
 	}
-	pub fn rotate_x(angle: T) -> Self {
-		Self::identity().with_rotation_x(angle)
+	pub fn rotate_z(angle: T) -> Self {
+		Self::identity().with_rotation_z(angle)
 	}
 	/// Rotate about Y
-	pub fn with_rotation_y(mut self, angle: T) -> Self {
+	pub fn with_rotation_x(mut self, angle: T) -> Self {
 		let sin = angle.sin();
 		let cos = angle.cos();
 		self.y.y = cos;
@@ -62,11 +62,11 @@ where
 		self.z.z = cos;
 		self
 	}
-	pub fn rotate_y(angle: T) -> Self {
-		Self::identity().with_rotation_y(angle)
+	pub fn rotate_x(angle: T) -> Self {
+		Self::identity().with_rotation_x(angle)
 	}
 	/// Rotate about Z
-	pub fn with_rotation_z(mut self, angle: T) -> Self {
+	pub fn with_rotation_y(mut self, angle: T) -> Self {
 		let sin = angle.sin();
 		let cos = angle.cos();
 		self.x.x = cos;
@@ -75,8 +75,8 @@ where
 		self.z.z = cos;
 		self
 	}
-	pub fn rotate_z(angle: T) -> Self {
-		Self::identity().with_rotation_z(angle)
+	pub fn rotate_y(angle: T) -> Self {
+		Self::identity().with_rotation_y(angle)
 	}
 	pub fn invert(&self) -> Result<Self, MatrixInversionError> {
 		let det = self.determinant();
