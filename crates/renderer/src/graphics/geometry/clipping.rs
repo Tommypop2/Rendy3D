@@ -59,7 +59,7 @@ impl SutherlandHodgman {
 		let p = v0.0 + (v1.0 - v0.0) * t;
 
 		// Interpolate attributes
-		let a = T::interpolate2(&v0.1, &v1.1, t as f32, u as f32);
+		let a = T::interpolate2(&v0.1, &v1.1, u as f32, t as f32);
 
 		(p, a)
 	}
