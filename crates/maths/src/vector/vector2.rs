@@ -16,6 +16,9 @@ impl<T> Vector2<T> {
 	pub const fn new(x: T, y: T) -> Self {
 		Self { x, y }
 	}
+	pub fn map_components<U>(self, function: fn(value: T) -> U) -> Vector2<U> {
+		Vector2::new(function(self.x), function(self.y))
+	}
 }
 impl<T: Mul<Output = T> + Add<Output = T> + Copy> Vector2<T> {
 	pub fn magnitude_squared(&self) -> T {

@@ -39,8 +39,11 @@ impl IntoPixelCoordinate for Point<f64> {
 			target_area.min_y + (height / 2),
 			0.0,
 		);
-		let x = (offset.x as f64 + self.x * (width as f64) / 2.0) as usize;
-		let y = (offset.y as f64 - self.y * (height as f64) / 2.0) as usize;
+		// clamping here isn't ideal. the fix is to not cull triangles with vertices that we THINK are out of the viewport
+		let x = ((offset.x as f64 + self.x * (width as f64) / 2.0) as usize)
+			.clamp(target_area.min_x, target_area.max_x - 1);
+		let y = ((offset.y as f64 - self.y * (height as f64) / 2.0) as usize)
+			.clamp(target_area.min_y, target_area.max_y - 1);
 		// println!("({}, {}, {})", x, y, self.z);
 		AbsoluteScreenCoordinate::new(x, y, self.z as f32)
 	}
