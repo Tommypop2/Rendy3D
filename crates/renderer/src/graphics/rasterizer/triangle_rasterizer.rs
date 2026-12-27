@@ -3,7 +3,6 @@ use rendy3d_maths::{
 };
 
 use crate::graphics::{
-	draw::Draw,
 	geometry::point::AbsoluteScreenCoordinate,
 	interpolate::Interpolate,
 	pipeline::{Pipeline, back_face_culling::BackFaceCulling},
@@ -60,36 +59,40 @@ where
 				let Vector2 { x: l0, y: l1 } = mat * (Vector2::new(x as i32, y as i32) - v0);
 				let l2 = abc - l0 - l1;
 
-				// Check if point is inside triangle
-				if test_range.contains(&l0) && test_range.contains(&l1) && test_range.contains(&l2)
+				// Don't draw point if it's outside the triangle
+				if !(test_range.contains(&l0)
+					&& test_range.contains(&l1)
+					&& test_range.contains(&l2))
 				{
-					// Divide by the denominator
-					let l0_f32 = l0 as f32 / denom;
-					let l1_f32 = l1 as f32 / denom;
-					// We can avoid a third division here and just do subtractions
-					let l2_f32 = 1.0 - l0_f32 - l1_f32;
-					// Interpolate Z
-					let z = shape.vertex1.z * l2_f32
-						+ shape.vertex2.z * l0_f32
-						+ shape.vertex3.z * l1_f32;
-					let p = AbsoluteScreenCoordinate::new(x, y, z);
-					// Depth test
-					if target.point_below_z_buffer(p) {
-						continue;
-					}
-					let out = P::VsOut::interpolate3(
-						&item.vertex1.1,
-						&item.vertex2.1,
-						&item.vertex3.1,
-						l2_f32,
-						l0_f32,
-						l1_f32,
-					);
-					let colour = pipeline.fragment(p, out);
-					// Record point in depth buffer and draw
-					target.set_z_in_z_buffer(p);
-					target.draw_point(p, colour);
+					// If we've just left the triangle, we don't need to check any other pixels
+					continue;
 				}
+				let denom_reciprocal = 1.0 / denom;
+				// Divide by the denominator
+				let l0_f32 = l0 as f32 * denom_reciprocal;
+				let l1_f32 = l1 as f32 * denom_reciprocal;
+				// We can avoid a third division here and just do subtractions
+				let l2_f32 = 1.0 - l0_f32 - l1_f32;
+				// Interpolate Z
+				let z =
+					shape.vertex1.z * l2_f32 + shape.vertex2.z * l0_f32 + shape.vertex3.z * l1_f32;
+				let p = AbsoluteScreenCoordinate::new(x, y, z);
+				// Depth test
+				if target.point_below_z_buffer(p) {
+					continue;
+				}
+				let out = P::VsOut::interpolate3(
+					&item.vertex1.1,
+					&item.vertex2.1,
+					&item.vertex3.1,
+					l2_f32,
+					l0_f32,
+					l1_f32,
+				);
+				let colour = pipeline.fragment(p, out);
+				// Record point in depth buffer and draw
+				target.set_z_in_z_buffer(p);
+				target.draw_point(p, colour);
 			}
 		}
 	}
