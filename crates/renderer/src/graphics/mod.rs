@@ -1,3 +1,4 @@
+pub mod attribute;
 pub mod camera;
 pub mod colour;
 pub mod draw;

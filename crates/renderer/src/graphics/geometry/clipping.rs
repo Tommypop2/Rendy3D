@@ -64,6 +64,7 @@ impl SutherlandHodgman {
 		(p, a)
 	}
 }
+
 impl SutherlandHodgman {
 	/// Clips triangle by a single equation
 	fn clip_equation<T>(

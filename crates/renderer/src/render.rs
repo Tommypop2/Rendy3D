@@ -2,6 +2,7 @@ use rendy3d_maths::geometry::triangle::Triangle;
 use rendy3d_maths::vector::vector3::Vector3;
 use rendy3d_maths::vector::vector4::Vector4;
 
+use crate::graphics::attribute::Attribute;
 use crate::graphics::geometry::clipping::TriangleClipper;
 use crate::graphics::geometry_3d::point::{IntoPixelCoordinate, Point};
 use crate::graphics::rasterizer::Rasterizer;
@@ -22,7 +23,7 @@ where
 	M: IntoIterator<Item = Triangle<V>>,
 	P: Pipeline<VsOut = U, Fragment = F, Vertex = V, VsIn = W>,
 	T: Target<Item = F>,
-	U: Interpolate + Clone,
+	U: Attribute + Clone,
 	W: Clone,
 {
 	for triangle in mesh {
@@ -54,7 +55,7 @@ where
 						(
 							Point::from_vector(Vector3::from_homogenous(p))
 								.to_pixel_coordinate(target.area()),
-							a,
+							a.to_screen_space(p.w),
 						)
 					}),
 				);
@@ -70,7 +71,7 @@ where
 					(
 						Point::from_vector(Vector3::from_homogenous(p))
 							.to_pixel_coordinate(target.area()),
-						a,
+						a.to_screen_space(p.w),
 					)
 				}),
 			);

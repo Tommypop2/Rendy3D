@@ -3,11 +3,7 @@ use rendy3d_maths::{
 };
 
 use crate::graphics::{
-	geometry::point::AbsoluteScreenCoordinate,
-	interpolate::Interpolate,
-	pipeline::{Pipeline, back_face_culling::BackFaceCulling},
-	rasterizer::Rasterizer,
-	target::Target,
+	attribute::Attribute, geometry::point::AbsoluteScreenCoordinate, interpolate::Interpolate, pipeline::{Pipeline, back_face_culling::BackFaceCulling}, rasterizer::Rasterizer, target::Target,
 };
 
 const fn absolute_screen_coordinate_to_2d_vec(p: AbsoluteScreenCoordinate) -> Vector2<i32> {
@@ -15,15 +11,15 @@ const fn absolute_screen_coordinate_to_2d_vec(p: AbsoluteScreenCoordinate) -> Ve
 }
 
 pub struct TriangleRasterizer;
-impl<U> Rasterizer<Triangle<(AbsoluteScreenCoordinate, U)>, U> for TriangleRasterizer
+impl<U> Rasterizer<Triangle<(AbsoluteScreenCoordinate, U::ScreenSpace)>, U> for TriangleRasterizer
 where
-	U: Interpolate,
+	U: Attribute,
 {
 	#[inline]
 	fn draw<T: Target, P: Pipeline<Fragment = T::Item, VsOut = U>>(
 		target: &mut T,
 		pipeline: &mut P,
-		item: Triangle<(AbsoluteScreenCoordinate, U)>,
+		item: Triangle<(AbsoluteScreenCoordinate, U::ScreenSpace)>,
 	) {
 		let shape = Triangle::new(item.vertex1.0, item.vertex2.0, item.vertex3.0);
 		if !(target.contains_point(shape.vertex1)
@@ -81,7 +77,7 @@ where
 				if target.point_below_z_buffer(p) {
 					continue;
 				}
-				let out = P::VsOut::interpolate3(
+				let out = <P::VsOut as Attribute>::ScreenSpace::interpolate3(
 					&item.vertex1.1,
 					&item.vertex2.1,
 					&item.vertex3.1,
