@@ -3,3 +3,4 @@ pub mod geometry;
 pub mod matrices;
 pub mod traits;
 pub mod vector;
+pub mod quarternion;
