@@ -62,7 +62,10 @@ where
 		self.draw_colour = value;
 	}
 }
-impl<'a, Pixel> Screen<'a, Pixel> where Pixel: Clone + Default {
+impl<'a, Pixel> Screen<'a, Pixel>
+where
+	Pixel: Clone + Default,
+{
 	pub fn new(
 		frame_buffer: &'a mut [Pixel],
 		z_buffer: &'a mut [f32],

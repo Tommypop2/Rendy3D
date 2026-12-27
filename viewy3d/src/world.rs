@@ -56,8 +56,7 @@ impl World {
 						light_direction: Vector3::new(0.0, -0.2, -1.0),
 					},
 					&mut camera.viewport.target(screen),
-					(transform,
-					camera.projection.clone()),
+					(transform, camera.projection.clone()),
 				);
 				// render_mesh(
 				// 	&mut camera.viewport.target(screen),
@@ -83,7 +82,12 @@ impl Pipeline for CoolShaders {
 	type Vertex = NormalVertex;
 	type ClippingStrategy = SutherlandHodgman;
 
-	fn vertex(&self, _index: usize, mut vertex: Self::Vertex, state: Self::VsIn) -> (Point, Self::VsOut) {
+	fn vertex(
+		&self,
+		_index: usize,
+		mut vertex: Self::Vertex,
+		state: Self::VsIn,
+	) -> (Point, Self::VsOut) {
 		vertex.position *= state.0;
 		let intensity = vertex.normal.dot_with(&self.light_direction);
 		// println!("{intensity}");
