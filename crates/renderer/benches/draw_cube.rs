@@ -1,7 +1,7 @@
 use criterion::{BatchSize::SmallInput, Criterion, criterion_group, criterion_main};
 use rendy3d::{
 	graphics::{
-		colour::Colour,
+		colour::RgbaColour,
 		geometry::{clipping::SutherlandHodgman, point::AbsoluteScreenCoordinate},
 		geometry_3d::{cube::Cube, point::Point},
 		pipeline::Pipeline,
@@ -12,13 +12,13 @@ use rendy3d::{
 use rendy3d_maths::{matrices::matrix4::Matrix4, vector::vector3::Vector3};
 use std::hint::black_box;
 struct Bench {
-	c: Colour,
+	c: RgbaColour,
 }
 impl Pipeline for Bench {
-	type VsOut = Colour;
+	type VsOut = RgbaColour;
 	type VsIn = Matrix4<f64>;
 	type Vertex = Point;
-	type Fragment = Colour;
+	type Fragment = RgbaColour;
 	type ClippingStrategy = SutherlandHodgman;
 	fn vertex(
 		&self,
@@ -36,7 +36,7 @@ impl Pipeline for Bench {
 		rendy3d::graphics::pipeline::back_face_culling::BackFaceCulling::CullClockwise
 	}
 }
-fn draw_triangle(c: Colour, target: &mut Screen<Colour>, transform: Matrix4<f64>) -> u64 {
+fn draw_triangle(c: RgbaColour, target: &mut Screen<RgbaColour>, transform: Matrix4<f64>) -> u64 {
 	// Draw the same triangle lots of times
 	render(
 		Cube::new(2.0),
@@ -54,7 +54,7 @@ fn criterion_benchmark(c: &mut Criterion) {
 				let width = 640;
 				let height = 480;
 				(
-					vec![Colour::BLACK; width * height],
+					vec![RgbaColour::BLACK; width * height],
 					vec![f32::INFINITY; width * height],
 					width,
 					height,
@@ -62,7 +62,7 @@ fn criterion_benchmark(c: &mut Criterion) {
 			},
 			|(display_buffer, z_buffer, width, height)| {
 				draw_triangle(
-					black_box(Colour::RED),
+					black_box(RgbaColour::RED),
 					&mut Screen::new(display_buffer, z_buffer, *width, *height),
 					{
 						Matrix4::scale_x(*height as f64 / *width as f64)

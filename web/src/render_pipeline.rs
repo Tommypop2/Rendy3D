@@ -1,7 +1,7 @@
 use hsv::hsv_to_rgb;
 use rendy3d::{
 	graphics::{
-		colour::Colour,
+		colour::RgbaColour,
 		geometry::{clipping::SutherlandHodgman, point::AbsoluteScreenCoordinate},
 		geometry_3d::point::Point,
 		interpolate::PerspectiveCorrectInterpolate,
@@ -15,7 +15,7 @@ impl Pipeline for WebDemo {
 	type VsOut = PerspectiveCorrectInterpolate<f64>;
 	type VsIn = (f64, f64);
 	type Vertex = Point;
-	type Fragment = Colour;
+	type Fragment = RgbaColour;
 	type ClippingStrategy = SutherlandHodgman;
 
 	fn vertex(&self, _index: usize, vertex: Point, state: Self::VsIn) -> (Point, Self::VsOut) {
@@ -37,7 +37,7 @@ impl Pipeline for WebDemo {
 	fn fragment(&self, _pos: AbsoluteScreenCoordinate, data: Self::VsOut) -> Self::Fragment {
 		let hue = data.get();
 		let (r, g, b) = hsv_to_rgb(hue.clamp(0.0, 360.0), 1.0, 1.0);
-		Colour::new(r, g, b, 255)
+		RgbaColour::new(r, g, b, 255)
 	}
 	fn backface_culling() -> rendy3d::graphics::pipeline::back_face_culling::BackFaceCulling {
 		rendy3d::graphics::pipeline::back_face_culling::BackFaceCulling::None

@@ -6,13 +6,13 @@ use crate::graphics::interpolate::Interpolate;
 
 #[repr(C)]
 #[derive(Clone, Debug, Copy, Add)]
-pub struct Colour {
+pub struct RgbaColour {
 	pub red: u8,
 	pub green: u8,
 	pub blue: u8,
 	pub alpha: u8,
 }
-impl Colour {
+impl RgbaColour {
 	pub const fn new(red: u8, green: u8, blue: u8, alpha: u8) -> Self {
 		Self {
 			red,
@@ -22,33 +22,33 @@ impl Colour {
 		}
 	}
 }
-impl Default for Colour {
+impl Default for RgbaColour {
 	fn default() -> Self {
 		Self::new(255, 255, 255, 255)
 	}
 }
-impl Colour {
-	pub const RED: Colour = Colour::new(255, 0, 0, 255);
-	pub const GREEN: Colour = Colour::new(0, 255, 0, 255);
-	pub const TEAL: Colour = Colour::new(0, 128, 128, 255);
-	pub const CYAN: Colour = Colour::new(0, 255, 255, 255);
-	pub const BLUE: Colour = Colour::new(0, 0, 255, 255);
-	pub const PURPLE: Colour = Colour::new(138, 43, 226, 255);
-	pub const WHITE: Colour = Colour::new(255, 255, 255, 255);
-	pub const BLACK: Colour = Colour::new(0, 0, 0, 0);
-	pub const COLOURS: &[Colour] = &[
-		Colour::RED,
-		Colour::GREEN,
-		Colour::TEAL,
-		Colour::CYAN,
-		Colour::BLUE,
-		Colour::PURPLE,
-		Colour::WHITE,
+impl RgbaColour {
+	pub const RED: RgbaColour = RgbaColour::new(255, 0, 0, 255);
+	pub const GREEN: RgbaColour = RgbaColour::new(0, 255, 0, 255);
+	pub const TEAL: RgbaColour = RgbaColour::new(0, 128, 128, 255);
+	pub const CYAN: RgbaColour = RgbaColour::new(0, 255, 255, 255);
+	pub const BLUE: RgbaColour = RgbaColour::new(0, 0, 255, 255);
+	pub const PURPLE: RgbaColour = RgbaColour::new(138, 43, 226, 255);
+	pub const WHITE: RgbaColour = RgbaColour::new(255, 255, 255, 255);
+	pub const BLACK: RgbaColour = RgbaColour::new(0, 0, 0, 0);
+	pub const COLOURS: &[RgbaColour] = &[
+		RgbaColour::RED,
+		RgbaColour::GREEN,
+		RgbaColour::TEAL,
+		RgbaColour::CYAN,
+		RgbaColour::BLUE,
+		RgbaColour::PURPLE,
+		RgbaColour::WHITE,
 	];
 }
-impl Interpolate for Colour {
+impl Interpolate for RgbaColour {
 	fn interpolate3(a: &Self, b: &Self, c: &Self, x: f32, y: f32, z: f32) -> Self {
-		Colour::new(
+		RgbaColour::new(
 			(a.red as f32 * x + b.red as f32 * y + c.red as f32 * z) as u8,
 			(a.green as f32 * x + b.green as f32 * y + c.green as f32 * z) as u8,
 			(a.blue as f32 * x + b.blue as f32 * y + c.blue as f32 * z) as u8,
@@ -60,10 +60,10 @@ impl Interpolate for Colour {
 	}
 }
 
-impl Mul<f64> for Colour {
+impl Mul<f64> for RgbaColour {
 	type Output = Self;
 	fn mul(self, rhs: f64) -> Self::Output {
-		Colour::new(
+		RgbaColour::new(
 			(self.red as f64 * rhs) as u8,
 			(self.green as f64 * rhs) as u8,
 			(self.blue as f64 * rhs) as u8,
@@ -71,10 +71,10 @@ impl Mul<f64> for Colour {
 		)
 	}
 }
-impl Mul<f32> for Colour {
+impl Mul<f32> for RgbaColour {
 	type Output = Self;
 	fn mul(self, rhs: f32) -> Self::Output {
-		Colour::new(
+		RgbaColour::new(
 			(self.red as f32 * rhs) as u8,
 			(self.green as f32 * rhs) as u8,
 			(self.blue as f32 * rhs) as u8,

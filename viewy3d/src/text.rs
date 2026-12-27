@@ -1,9 +1,9 @@
-use rendy3d::graphics::{colour::Colour, geometry::point::AbsoluteScreenCoordinate};
+use rendy3d::graphics::{colour::RgbaColour, geometry::point::AbsoluteScreenCoordinate};
 
 pub fn draw_char(
 	font: &fontdue::Font,
 	offset: AbsoluteScreenCoordinate,
-	frame_buffer: &mut [Colour],
+	frame_buffer: &mut [RgbaColour],
 	ch: char,
 	size: f32,
 	width: usize,
@@ -21,7 +21,7 @@ pub fn draw_char(
 			.enumerate()
 		{
 			let v = row[j];
-			*pixel = Colour::new(v, v, v, 255)
+			*pixel = RgbaColour::new(v, v, v, 255)
 		}
 	}
 	metrics
@@ -29,7 +29,7 @@ pub fn draw_char(
 pub fn draw_text(
 	font: &fontdue::Font,
 	mut offset: AbsoluteScreenCoordinate,
-	frame_buffer: &mut [Colour],
+	frame_buffer: &mut [RgbaColour],
 	text: &str,
 	size: f32,
 	width: usize,

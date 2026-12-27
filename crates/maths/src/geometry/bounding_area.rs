@@ -6,7 +6,7 @@ pub struct BoundingArea2D {
 	pub max_y: usize,
 }
 impl BoundingArea2D {
-	pub fn new(min_x: usize, max_x: usize, min_y: usize, max_y: usize) -> Self {
+	pub const fn new(min_x: usize, max_x: usize, min_y: usize, max_y: usize) -> Self {
 		Self {
 			min_x,
 			max_x,

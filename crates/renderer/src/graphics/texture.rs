@@ -2,8 +2,8 @@ use std::path::Path;
 
 use image::{ImageReader, Rgba, RgbaImage};
 
-use crate::graphics::colour::Colour;
-
+use crate::graphics::colour::RgbaColour;
+#[derive(Debug)]
 pub struct ImageTexture {
 	base: RgbaImage,
 }
@@ -17,7 +17,7 @@ impl ImageTexture {
 	}
 }
 impl Texture for ImageTexture {
-	type Texel = Colour;
+	type Texel = RgbaColour;
 	fn get_texel(&self, u: f32, v: f32) -> Self::Texel {
 		let (width, height) = self.base.dimensions();
 		let x = (width as f32 * u) as u32;
@@ -29,9 +29,9 @@ pub trait Texture {
 	type Texel;
 	fn get_texel(&self, u: f32, v: f32) -> Self::Texel;
 }
-impl From<Rgba<u8>> for Colour {
+impl From<Rgba<u8>> for RgbaColour {
 	fn from(value: Rgba<u8>) -> Self {
 		let c = value.0;
-		Colour::new(c[0], c[1], c[2], c[3])
+		RgbaColour::new(c[0], c[1], c[2], c[3])
 	}
 }

@@ -1,8 +1,4 @@
-use crate::{
-	matrices::{matrix2::Matrix2, matrix4::Matrix4},
-	traits::{num::Num, signed::Signed},
-	vector::vector4::Vector4,
-};
+use crate::{matrices::matrix4::Matrix4, traits::signed::Signed, vector::vector4::Vector4};
 
 pub struct Quarternion<T>(Vector4<T>);
 impl<T> Quarternion<T> {

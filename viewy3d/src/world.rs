@@ -3,7 +3,7 @@ use std::time::SystemTime;
 use rendy3d::{
 	graphics::{
 		camera::Camera,
-		colour::Colour,
+		colour::RgbaColour,
 		geometry::{clipping::SutherlandHodgman, point::AbsoluteScreenCoordinate},
 		geometry_3d::point::Point,
 		mesh::vertices::NormalVertex,
@@ -25,7 +25,7 @@ impl World {
 		Self { objects, cameras }
 	}
 
-	pub fn draw(&mut self, screen: &mut Screen<Colour>) {
+	pub fn draw(&mut self, screen: &mut Screen<RgbaColour>) {
 		let _x: std::time::Duration = SystemTime::now()
 			.duration_since(SystemTime::UNIX_EPOCH)
 			.unwrap();
@@ -76,8 +76,8 @@ struct CoolShaders {
 	light_direction: Vector3<f64>,
 }
 impl Pipeline for CoolShaders {
-	type Fragment = Colour;
-	type VsOut = Colour;
+	type Fragment = RgbaColour;
+	type VsOut = RgbaColour;
 	type VsIn = (Matrix4<f64>, Matrix4<f64>);
 	type Vertex = NormalVertex;
 	type ClippingStrategy = SutherlandHodgman;
@@ -93,7 +93,7 @@ impl Pipeline for CoolShaders {
 		// println!("{intensity}");
 		let val = (255.0 * intensity * 100.0) as u8;
 		// let val = 200;
-		let c = Colour::new(val, val, val, 0xff);
+		let c = RgbaColour::new(val, val, val, 0xff);
 		(vertex.position.apply(state.1), c)
 	}
 	fn fragment(&self, pos: AbsoluteScreenCoordinate, data: Self::VsOut) -> Self::Fragment {

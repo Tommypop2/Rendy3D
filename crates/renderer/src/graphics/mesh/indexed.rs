@@ -37,6 +37,9 @@ where
 	}
 }
 impl<T, I> IndexedMesh<T, I> {
+	pub fn new(vertices: Vec<T>, indices: Vec<I>) -> Self {
+		Self { vertices, indices }
+	}
 	/// Returns an iterator over the triangles in this mesh
 	pub fn triangles(&self) -> IndexedMeshIter<'_, T, I> {
 		let chunks = self.indices.chunks_exact(3);

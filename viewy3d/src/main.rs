@@ -4,7 +4,7 @@ use argh::FromArgs;
 use pixels::Error;
 use rendy3d::{
 	graphics::{
-		camera::Camera, colour::Colour, geometry::point::AbsoluteScreenCoordinate, object::Object,
+		camera::Camera, colour::RgbaColour, geometry::point::AbsoluteScreenCoordinate, object::Object,
 		screen::Screen, target::Target, viewport::Viewport,
 	},
 	maths::{
@@ -115,14 +115,14 @@ impl ApplicationHandler for App {
 				let fps = FrameTimeCounter::fps(dt);
 				let mut buffer = self.surface.as_mut().unwrap().buffer_mut().unwrap();
 				let pixels = &mut *buffer as *mut [u32];
-				let frame_buffer = unsafe { &mut *(pixels as *mut [Colour]) };
+				let frame_buffer = unsafe { &mut *(pixels as *mut [RgbaColour]) };
 				let mut screen = Screen::new(
 					frame_buffer,
 					&mut self.z_buffer,
 					width as usize,
 					height as usize,
 				);
-				screen.clear(Colour::BLACK);
+				screen.clear(RgbaColour::BLACK);
 				self.scene.draw(&mut screen);
 				fps_buffer.clear();
 				write!(&mut fps_buffer, "FPS: {fps:.0}").unwrap();

@@ -2,7 +2,7 @@
 use core::f32;
 use log::debug;
 use render_pipeline::WebDemo;
-use rendy3d::graphics::colour::Colour;
+use rendy3d::graphics::colour::RgbaColour;
 use rendy3d::graphics::geometry_3d::cube::Cube;
 use rendy3d::graphics::screen::Screen;
 use rendy3d::graphics::target::Target;
@@ -243,7 +243,7 @@ pub fn entry(event_loop: EventLoop<()>) {
 					// println!("Frame, width: {width}, height: {height}");
 					let mut buffer = surface.buffer_mut().unwrap();
 					let pixels = &mut *buffer as *mut [u32];
-					let casted = unsafe { &mut *(pixels as *mut [Colour]) };
+					let casted = unsafe { &mut *(pixels as *mut [RgbaColour]) };
 
 					let mut screen = Screen::new(
 						casted,
@@ -251,7 +251,7 @@ pub fn entry(event_loop: EventLoop<()>) {
 						width.get() as usize,
 						height.get() as usize,
 					);
-					screen.clear(Colour::BLACK);
+					screen.clear(RgbaColour::BLACK);
 					let mut viewport = Viewport::new(BoundingArea2D::new(
 						0,
 						width.get() as usize,

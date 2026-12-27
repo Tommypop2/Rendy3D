@@ -3,7 +3,7 @@ use rendy3d_maths::vector::vector3::Vector3;
 use rendy3d_maths::vector::vector4::Vector4;
 
 use crate::graphics::geometry::clipping::TriangleClipper;
-use crate::graphics::geometry_3d::point::Point;
+use crate::graphics::geometry_3d::point::{IntoPixelCoordinate, Point};
 use crate::graphics::rasterizer::Rasterizer;
 use crate::graphics::rasterizer::triangle_rasterizer::TriangleRasterizer;
 
@@ -30,7 +30,7 @@ where
 		let clip_space = triangle.map_vertices(|vertex| {
 			let vsout = pipeline.vertex(0, vertex, state.clone());
 			// Triangle now in clip space after vertex shader application
-			let clip_space = vsout.0.to_homogenous();
+			let clip_space = vsout.0;
 			(clip_space, vsout.1)
 		});
 		// Test each vertex for clipping
@@ -40,11 +40,11 @@ where
 			test_point(clip_space.vertex3.0),
 		];
 		// If all vertices are outside of the view frustum, discard triangle entirely
-		if !(vertex_test[0] || vertex_test[1] || vertex_test[2]) {
-			continue;
-		}
+		// if !(vertex_test[0] || vertex_test[1] || vertex_test[2]) {
+		// 	continue;
+		// }
 		// If any vertex is outside the view frustum, clip
-		else if !(vertex_test[0] && vertex_test[1] && vertex_test[2]) {
+		if !(vertex_test[0] && vertex_test[1] && vertex_test[2]) {
 			// Clip!
 			for t in P::ClippingStrategy::clip(clip_space) {
 				TriangleRasterizer::draw(

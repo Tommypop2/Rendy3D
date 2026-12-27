@@ -6,7 +6,7 @@ use error_iter::ErrorIter as _;
 use log::error;
 use pixels::{Error, Pixels, SurfaceTexture};
 use rendy3d::graphics::camera::Camera;
-use rendy3d::graphics::colour::Colour;
+use rendy3d::graphics::colour::RgbaColour;
 use rendy3d::graphics::geometry::clipping::SutherlandHodgman;
 use rendy3d::graphics::geometry::point::AbsoluteScreenCoordinate;
 use rendy3d::graphics::geometry_3d::point::Point;
@@ -111,7 +111,7 @@ fn main() -> Result<(), Error> {
 		{
 			// Clear buffer
 			let start = Instant::now();
-			screen.clear(Colour::BLACK);
+			screen.clear(RgbaColour::BLACK);
 			scene.draw(&mut screen, &mut pipeline);
 			// scene2.draw(&mut screen);
 			let time_taken = start.elapsed();
@@ -170,7 +170,7 @@ impl Pipeline for Test {
 	type VsIn = (Matrix4<f64>, Matrix4<f64>);
 	type VsOut = (PerspectiveCorrectInterpolate<Vector2<f64>>, f64);
 	type Vertex = TexturedVertex;
-	type Fragment = Colour;
+	type Fragment = RgbaColour;
 	type ClippingStrategy = SutherlandHodgman;
 	fn vertex(
 		&self,
@@ -206,7 +206,7 @@ impl Pipeline for Test {
 		let intensity = data.1;
 		// let intensity = 1.0;
 		// println!("Fragment");
-		Colour::new(
+		RgbaColour::new(
 			(base_colour.red as f64 * intensity) as u8,
 			(base_colour.green as f64 * intensity) as u8,
 			(base_colour.blue as f64 * intensity) as u8,
@@ -234,13 +234,13 @@ impl World {
 		U: Interpolate + Clone,
 		T: Pipeline<
 				VsOut = U,
-				Fragment = Colour,
+				Fragment = RgbaColour,
 				Vertex = TexturedVertex,
 				VsIn = (Matrix4<f64>, Matrix4<f64>),
 			>,
 	>(
 		&mut self,
-		screen: &mut Screen<Colour>,
+		screen: &mut Screen<RgbaColour>,
 		pipeline: &mut T,
 	) {
 		let x: std::time::Duration = SystemTime::now()
@@ -276,7 +276,7 @@ impl World {
 					) * base_transform.clone();
 				let target: &mut rendy3d::graphics::viewport::ViewportTarget<
 					'_,
-					Screen<'_, Colour>,
+					Screen<'_, RgbaColour>,
 				> = &mut camera.viewport.target(screen);
 				let s = (transform, camera.projection.clone());
 				render(object.triangles(), pipeline, target, s);
