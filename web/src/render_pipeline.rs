@@ -5,7 +5,6 @@ use rendy3d::{
 		colour::RgbaColour,
 		geometry::{clipping::SutherlandHodgman, point::AbsoluteScreenCoordinate},
 		geometry_3d::point::Point,
-		interpolate::PerspectiveCorrectInterpolate,
 		pipeline::Pipeline,
 	},
 	maths::{
@@ -54,6 +53,6 @@ impl Pipeline for WebDemo {
 		RgbaColour::new(r, g, b, 255)
 	}
 	fn backface_culling() -> rendy3d::graphics::pipeline::back_face_culling::BackFaceCulling {
-		rendy3d::graphics::pipeline::back_face_culling::BackFaceCulling::None
+		rendy3d::graphics::pipeline::back_face_culling::BackFaceCulling::CullClockwise
 	}
 }
