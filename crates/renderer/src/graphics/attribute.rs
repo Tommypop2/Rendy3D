@@ -69,7 +69,7 @@ where
 	T: Copy,
 {
 	type ScreenSpace = Self;
-	fn to_screen_space(self, w: f64) -> Self::ScreenSpace {
+	fn to_screen_space(self, _w: f64) -> Self::ScreenSpace {
 		self
 	}
 }
