@@ -8,7 +8,7 @@ use crate::graphics::geometry_3d::point::{IntoPixelCoordinate, Point};
 use crate::graphics::rasterizer::Rasterizer;
 use crate::graphics::rasterizer::triangle_rasterizer::TriangleRasterizer;
 
-use crate::graphics::{interpolate::Interpolate, pipeline::Pipeline, target::Target};
+use crate::graphics::{pipeline::Pipeline, target::Target};
 
 /// Tests a given point for whether it's within the view frustum
 ///

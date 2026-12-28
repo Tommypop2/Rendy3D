@@ -16,13 +16,18 @@ impl ImageTexture {
 		Self::new(img)
 	}
 }
+fn wrap_coord(coord: f32, full_length: u32) -> u32 {
+	let x = (coord * full_length as f32).floor() as i32;
+	x.rem_euclid(full_length as i32) as u32
+}
 impl Texture for ImageTexture {
 	type Texel = RgbaColour;
 	fn get_texel(&self, u: f32, v: f32) -> Self::Texel {
 		let (width, height) = self.base.dimensions();
-		let x = (width as f32 * u) as u32;
-		let y = (height as f32 * v) as u32;
-		(*self.base.get_pixel(width - 1 - x % width, height - 1 - (y % height))).into()
+		(*self
+			.base
+			.get_pixel(wrap_coord(u, width), wrap_coord(v, height)))
+		.into()
 	}
 }
 pub trait Texture {
