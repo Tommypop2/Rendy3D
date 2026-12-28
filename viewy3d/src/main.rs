@@ -3,11 +3,9 @@ use std::{fmt::Write, num::NonZeroU32, path::PathBuf, rc::Rc};
 use argh::FromArgs;
 use pixels::Error;
 use rendy3d::{
-	graphics::{
-		camera::Camera, colour::RgbaColour, geometry::point::AbsoluteScreenCoordinate, object::Object,
-		screen::Screen, target::Target, viewport::Viewport,
-	},
-	maths::{
+	camera::Camera, colour::RgbaColour, graphics::{
+		geometry::point::AbsoluteScreenCoordinate, screen::Screen, target::Target, viewport::Viewport,
+	}, maths::{
 		geometry::bounding_area::BoundingArea2D, matrices::matrix4::Matrix4,
 		vector::vector3::Vector3,
 	},
@@ -23,8 +21,7 @@ use winit::{
 use winit_input_helper::WinitInputHelper;
 
 use crate::{
-	control::FirstPersonControl, frame_time_counter::FrameTimeCounter, text::draw_text,
-	world::World,
+	control::FirstPersonControl, frame_time_counter::FrameTimeCounter, text::draw_text, world::{Object, World},
 };
 pub mod control;
 pub mod frame_time_counter;

@@ -82,3 +82,19 @@ impl Mul<f32> for RgbaColour {
 		)
 	}
 }
+
+/// Transmuts an &mut [u8] buffer to &mut [RgbaColour]
+#[inline]
+pub const fn frame_pixels(frame: &mut [u8]) -> &mut [RgbaColour] {
+	// SAFETY: Format for each pixel matches the layout of the `Colour` struct (and is 4 bytes)
+	// mem::transmute doesn't work here as it doesn't adjust the length of the slice, even though it is transmuted into a 2D array (so the length reduces)
+
+	// (unsafe {
+	// 	let ptr = frame as *mut [u8];
+	// 	let casted = ptr as *mut [[Colour; WIDTH as usize]; HEIGHT as usize];
+	// 	&mut *casted
+	// }) as _
+
+	// unsafe { &mut *(frame as *mut [u8] as *mut [Colour]) }
+	unsafe { core::slice::from_raw_parts_mut(frame as *mut [u8] as *mut RgbaColour, frame.len() / 4) }
+}

@@ -1,4 +1,4 @@
-use rendy3d::graphics::{colour::RgbaColour, geometry::point::AbsoluteScreenCoordinate};
+use rendy3d::{colour::RgbaColour, graphics::geometry::point::AbsoluteScreenCoordinate};
 
 pub fn draw_char(
 	font: &fontdue::Font,

@@ -1,9 +1,6 @@
 use std::{fs::OpenOptions, path::Path};
 
-use rendy3d::graphics::{
-	geometry_3d::point::Point,
-	mesh::{indexed::IndexedMesh, vertices::Vertex},
-};
+use rendy3d::{graphics::geometry_3d::point::Point, mesh::{indexed::IndexedMesh, vertices::Vertex}};
 
 pub fn load_stl_indexed<P: AsRef<Path>>(path: P) -> IndexedMesh<Vertex, usize> {
 	let mut file = OpenOptions::new().read(true).open(path).unwrap();

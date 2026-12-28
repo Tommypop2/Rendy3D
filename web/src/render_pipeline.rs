@@ -1,8 +1,8 @@
 use hsv::hsv_to_rgb;
 use rendy3d::{
+	colour::RgbaColour,
 	graphics::{
 		attribute::PerspectiveCorrect,
-		colour::RgbaColour,
 		geometry::{clipping::SutherlandHodgman, point::AbsoluteScreenCoordinate},
 		geometry_3d::point::Point,
 		pipeline::Pipeline,

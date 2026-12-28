@@ -5,24 +5,26 @@ use std::time::{Instant, SystemTime};
 use error_iter::ErrorIter as _;
 use log::error;
 use pixels::{Error, Pixels, SurfaceTexture};
-use rendy3d::graphics::camera::Camera;
-use rendy3d::graphics::colour::RgbaColour;
+use rendy3d::camera::Camera;
+use rendy3d::colour::{RgbaColour, frame_pixels};
+use rendy3d::graphics::attribute::{Attribute, PerspectiveCorrect};
 use rendy3d::graphics::geometry::clipping::SutherlandHodgman;
 use rendy3d::graphics::geometry::point::AbsoluteScreenCoordinate;
 use rendy3d::graphics::geometry_3d::point::Point;
 use rendy3d::graphics::interpolate::{Interpolate, PerspectiveCorrectInterpolate};
-use rendy3d::graphics::mesh::indexed::IndexedMesh;
-use rendy3d::graphics::mesh::vertices::TexturedVertex;
 use rendy3d::graphics::pipeline::Pipeline;
-use rendy3d::graphics::screen::{Screen, frame_pixels};
+use rendy3d::graphics::screen::Screen;
 use rendy3d::graphics::target::Target;
-use rendy3d::graphics::texture::{ImageTexture, Texture};
 use rendy3d::graphics::viewport::Viewport;
 use rendy3d::maths::geometry::bounding_area::BoundingArea2D;
 use rendy3d::maths::matrices::matrix4::Matrix4;
 use rendy3d::maths::vector::vector2::Vector2;
 use rendy3d::maths::vector::vector3::Vector3;
+use rendy3d::maths::vector::vector4::Vector4;
+use rendy3d::mesh::indexed::IndexedMesh;
+use rendy3d::mesh::vertices::TexturedVertex;
 use rendy3d::render::render;
+use rendy3d::texture::{ImageTexture, Texture};
 use rendy3d_loaders::obj::load_obj_indexed;
 use winit::dpi::LogicalSize;
 use winit::event::{Event, WindowEvent};
@@ -168,7 +170,7 @@ struct Test {
 }
 impl Pipeline for Test {
 	type VsIn = (Matrix4<f64>, Matrix4<f64>);
-	type VsOut = (PerspectiveCorrectInterpolate<Vector2<f64>>, f64);
+	type VsOut = (PerspectiveCorrect<Vector2<f64>>, PerspectiveCorrect<f64>);
 	type Vertex = TexturedVertex;
 	type Fragment = RgbaColour;
 	type ClippingStrategy = SutherlandHodgman;
@@ -177,16 +179,15 @@ impl Pipeline for Test {
 		_index: usize,
 		mut vertex: Self::Vertex,
 		state: Self::VsIn,
-	) -> (Point, Self::VsOut) {
+	) -> (Vector4<f64>, Self::VsOut) {
 		vertex *= state.0;
 		let intensity = vertex.normal.dot_with(&self.light_direction);
 		// dbg!(&vertex);
-		let z = vertex.position.z;
 		(
-			vertex.position.apply(state.1),
+			state.1 * vertex.position.to_homogenous(),
 			(
-				PerspectiveCorrectInterpolate::new(vertex.texture, z),
-				intensity / 3.0,
+				PerspectiveCorrect::new(vertex.texture),
+				PerspectiveCorrect::new(intensity / 3.0),
 			),
 		)
 		// let res = index % 3;
@@ -198,12 +199,16 @@ impl Pipeline for Test {
 		// }
 	}
 
-	fn fragment(&self, _pos: AbsoluteScreenCoordinate, data: Self::VsOut) -> Self::Fragment {
+	fn fragment(
+		&self,
+		_pos: AbsoluteScreenCoordinate,
+		data: <Self::VsOut as rendy3d::graphics::attribute::Attribute>::ScreenSpace,
+	) -> Self::Fragment {
 		let texture_coordinates = data.0.get();
 		let base_colour = self
 			.texture
 			.get_texel(texture_coordinates.x as f32, texture_coordinates.y as f32);
-		let intensity = data.1;
+		let intensity = data.1.get();
 		// let intensity = 1.0;
 		// println!("Fragment");
 		RgbaColour::new(
@@ -231,7 +236,7 @@ impl World {
 	fn update(&mut self) {}
 
 	fn draw<
-		U: Interpolate + Clone,
+		U: Attribute + Clone,
 		T: Pipeline<
 				VsOut = U,
 				Fragment = RgbaColour,

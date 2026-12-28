@@ -5,8 +5,9 @@ use rendy3d::maths::vector::vector2::Vector2;
 
 use rendy3d::graphics::{
 	geometry_3d::point::Point,
-	mesh::{indexed::IndexedMesh, vertices::TexturedVertex},
 };
+use rendy3d::mesh::indexed::IndexedMesh;
+use rendy3d::mesh::vertices::TexturedVertex;
 
 // impl From<TexturedVertex_OBJ> for TexturedVertex {
 // 	fn from(value: TexturedVertex_OBJ) -> Self {

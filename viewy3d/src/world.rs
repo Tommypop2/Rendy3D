@@ -1,19 +1,27 @@
 use std::time::SystemTime;
 
 use rendy3d::{
-	graphics::{
-		camera::Camera,
-		colour::RgbaColour,
-		geometry::{clipping::SutherlandHodgman, point::AbsoluteScreenCoordinate},
-		geometry_3d::point::Point,
-		mesh::vertices::NormalVertex,
-		object::Object,
-		pipeline::Pipeline,
-		screen::Screen,
-	},
-	maths::{geometry::triangle::Triangle, matrices::matrix4::Matrix4, vector::vector3::Vector3},
-	render::render,
+	camera::Camera, colour::RgbaColour, graphics::{
+		attribute::PerspectiveCorrect, geometry::{clipping::SutherlandHodgman, point::AbsoluteScreenCoordinate}, geometry_3d::point::Point, pipeline::Pipeline, screen::Screen,
+	}, maths::{geometry::triangle::Triangle, matrices::matrix4::Matrix4, vector::{vector3::Vector3, vector4::Vector4}}, mesh::{indexed::IndexedMesh, vertices::{NormalVertex, Vertex}}, render::render,
 };
+
+/// Contains a mesh, and its world-space transformation
+pub struct Object {
+	pub mesh: IndexedMesh<Vertex, usize>,
+	pub transformation: Matrix4<f64>,
+}
+impl Object {
+	pub const fn new(mesh: IndexedMesh<Vertex, usize>, transformation: Matrix4<f64>) -> Self {
+		Self {
+			mesh,
+			transformation,
+		}
+	}
+	pub fn set_transformation(&mut self, transformation: Matrix4<f64>) {
+		self.transformation = transformation
+	}
+}
 
 pub struct World {
 	pub cameras: Vec<Camera>,
@@ -77,7 +85,7 @@ struct CoolShaders {
 }
 impl Pipeline for CoolShaders {
 	type Fragment = RgbaColour;
-	type VsOut = RgbaColour;
+	type VsOut = PerspectiveCorrect<RgbaColour>;
 	type VsIn = (Matrix4<f64>, Matrix4<f64>);
 	type Vertex = NormalVertex;
 	type ClippingStrategy = SutherlandHodgman;
@@ -87,19 +95,21 @@ impl Pipeline for CoolShaders {
 		_index: usize,
 		mut vertex: Self::Vertex,
 		state: Self::VsIn,
-	) -> (Point, Self::VsOut) {
+	) -> (Vector4<f64>, Self::VsOut) {
 		vertex.position *= state.0;
 		let intensity = vertex.normal.dot_with(&self.light_direction);
 		// println!("{intensity}");
 		let val = (255.0 * intensity * 100.0) as u8;
 		// let val = 200;
 		let c = RgbaColour::new(val, val, val, 0xff);
-		(vertex.position.apply(state.1), c)
+		(state.1 * vertex.position.to_homogenous(), PerspectiveCorrect::new(c))
 	}
-	fn fragment(&self, pos: AbsoluteScreenCoordinate, data: Self::VsOut) -> Self::Fragment {
-		// let (r, g, b) = hsv_to_rgb((pos.z * 360.0).clamp(0.0, 360.0) as f64 * 0.75, 1.0, 1.0);
-		// Colour::new(r, g, b, 255)
-		data
-		// data
+	fn fragment(
+			&self,
+			_position: AbsoluteScreenCoordinate,
+			data: <Self::VsOut as rendy3d::graphics::attribute::Attribute>::ScreenSpace,
+		) -> Self::Fragment
+	{
+			data.get()
 	}
 }

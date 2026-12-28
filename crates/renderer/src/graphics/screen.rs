@@ -1,8 +1,8 @@
-use core::{f32, slice};
+use core::f32;
 
 use rendy3d_maths::geometry::bounding_area::BoundingArea2D;
 
-use crate::graphics::{colour::RgbaColour, target::Target};
+use crate::graphics::target::Target;
 
 /// Root [`Target`] that actually writes to a framebuffer
 ///
@@ -91,19 +91,4 @@ where
 	pub fn reset_z_buffer(&mut self) {
 		self.z_buffer.fill(f32::INFINITY);
 	}
-}
-
-#[inline]
-pub const fn frame_pixels(frame: &mut [u8]) -> &mut [RgbaColour] {
-	// SAFETY: Format for each pixel matches the layout of the `Colour` struct (and is 4 bytes)
-	// mem::transmute doesn't work here as it doesn't adjust the length of the slice, even though it is transmuted into a 2D array (so the length reduces)
-
-	// (unsafe {
-	// 	let ptr = frame as *mut [u8];
-	// 	let casted = ptr as *mut [[Colour; WIDTH as usize]; HEIGHT as usize];
-	// 	&mut *casted
-	// }) as _
-
-	// unsafe { &mut *(frame as *mut [u8] as *mut [Colour]) }
-	unsafe { slice::from_raw_parts_mut(frame as *mut [u8] as *mut RgbaColour, frame.len() / 4) }
 }

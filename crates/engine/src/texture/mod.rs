@@ -2,7 +2,8 @@ use std::path::Path;
 
 use image::{ImageReader, Rgba, RgbaImage};
 
-use crate::graphics::colour::RgbaColour;
+use crate::colour::RgbaColour;
+
 #[derive(Debug)]
 pub struct ImageTexture {
 	base: RgbaImage,
@@ -26,7 +27,7 @@ impl Texture for ImageTexture {
 		let (width, height) = self.base.dimensions();
 		(*self
 			.base
-			.get_pixel(wrap_coord(u, width), wrap_coord(v, height)))
+			.get_pixel(wrap_coord(u, width), wrap_coord(1.0 - v, height)))
 		.into()
 	}
 }

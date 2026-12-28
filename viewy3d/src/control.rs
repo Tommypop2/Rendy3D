@@ -1,9 +1,6 @@
 use std::collections::HashMap;
 
-use rendy3d::{
-	graphics::camera::Camera,
-	maths::{matrices::matrix4::Matrix4, vector::vector3::Vector3},
-};
+use rendy3d::{camera::Camera, maths::{matrices::matrix4::Matrix4, vector::vector3::Vector3}};
 use winit::{
 	event::{DeviceEvent, ElementState, MouseButton, RawKeyEvent, WindowEvent},
 	keyboard::{KeyCode, PhysicalKey},

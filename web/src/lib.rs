@@ -2,7 +2,7 @@
 use core::f32;
 use log::debug;
 use render_pipeline::WebDemo;
-use rendy3d::graphics::colour::RgbaColour;
+use rendy3d::colour::RgbaColour;
 use rendy3d::graphics::geometry_3d::cube::Cube;
 use rendy3d::graphics::screen::Screen;
 use rendy3d::graphics::target::Target;
